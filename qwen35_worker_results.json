@@ -1,0 +1,450 @@
+{
+  "total_wall_s": 1105.59,
+  "engine": "ik_llama.cpp",
+  "model": "/home/ai-coder/workspace/antigravity/models/qwen3.5-4b/Qwen3.5-4B-Q4_K_M.gguf",
+  "results": [
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "CALC",
+      "tier": "L1-Simple",
+      "task_name": "Arithmetic: 27 * 14 + 89",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 13.37,
+      "peak_rss_mb": 2838.1,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "{\"tool\":\"calc\",\"expr\":\"27 * 14 + 89\"}",
+      "tool_trace": [
+        {
+          "expr": "27 * 14 + 89",
+          "tool_out": {
+            "ok": true,
+            "expr": "27 * 14 + 89",
+            "result": "467",
+            "numeric": 467
+          },
+          "route": "calc",
+          "route_wall_s": 10.18
+        }
+      ],
+      "notes": "route=calc ans=467"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "CALC",
+      "tier": "L2-Medium",
+      "task_name": "Symbolic Integral: int_0^4 (3*x**2 + 2*x) dx",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 16.6,
+      "peak_rss_mb": 2838.9,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "{\"tool\":\"calc\",\"expr\":\"integrate(3*x**2 + 2*x, (x, 0, 4))\"}",
+      "tool_trace": [
+        {
+          "expr": "integrate(3*x**2 + 2*x, (x, 0, 4))",
+          "tool_out": {
+            "ok": true,
+            "expr": "integrate(3*x**2 + 2*x, (x, 0, 4))",
+            "result": "80",
+            "numeric": 80.0
+          },
+          "route": "code",
+          "route_wall_s": 9.44
+        }
+      ],
+      "notes": "route=code ans=80"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "CALC",
+      "tier": "L3-MaxPotential",
+      "task_name": "Compound Interest + 3x3 Matrix Det",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 23.09,
+      "peak_rss_mb": 2842.2,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "{\"tool\":\"calc\",\"expr\":\"round(15000000 * (1 + 0.085/12)**84, 2) + det([[4,2,1],[1,5,3],[2,1,6]])\"}",
+      "tool_trace": [
+        {
+          "expr": "round(15000000 * (1 + 0.085/12)**84, 2) + det([[4,2,1],[1,5,3],[2,1,6]])",
+          "tool_out": {
+            "ok": true,
+            "expr": "round(15000000 * (1 + 0.085/12)**84, 2) + det([[4,2,1],[1,5,3],[2,1,6]])",
+            "result": "27138583.3700000",
+            "numeric": 27138583.37
+          },
+          "route": "calc",
+          "route_wall_s": 10.11
+        }
+      ],
+      "notes": "route=calc ans=27138583.3700000"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "CALC",
+      "tier": "L4-100xStress",
+      "task_name": "100-Digit ModExp + 100-Item Batch Sum",
+      "passed": false,
+      "score": 0.0,
+      "wall_s": 44.37,
+      "peak_rss_mb": 2848.7,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "{\"tool\":\"calc\",\"expr\":\"pow(31415926535897932384626433832795028841971693993751, 20261218, 10**30 + 57) + sum((k*k + 3*k + 1) %",
+      "tool_trace": [
+        {
+          "expr": "",
+          "tool_out": {
+            "ok": false,
+            "error": "bad json: {\"tool\":\"calc\",\"expr\":\"pow(314159265358979323846264338327950"
+          },
+          "route": "calc",
+          "route_wall_s": 9.84
+        }
+      ],
+      "notes": "route=calc ans=bad json: {\"tool\":\"calc\",\"expr\":\"pow(3"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "KODING",
+      "tier": "L1-Simple",
+      "task_name": "is_palindrome(s) [6 tests]",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 13.5,
+      "peak_rss_mb": 2848.7,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "def is_palindrome(s: str) -> bool:\n    cleaned = ''.join(char.lower() for char in s if char.isalnum())\n    return cleaned == cleaned[::-1]\n",
+      "tool_trace": [
+        {
+          "attempt": 1,
+          "eval": {
+            "ok": true,
+            "stage": "tests",
+            "passed": 6,
+            "total": 6,
+            "error": null
+          },
+          "wall_s": 13.5
+        }
+      ],
+      "notes": "6/6 err=None"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "KODING",
+      "tier": "L2-Medium",
+      "task_name": "merge_intervals(intervals) [8 tests]",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 33.36,
+      "peak_rss_mb": 2848.7,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    \n    intervals.sort(key=lambda x: x[0])\n    \n    merged = [intervals[0]]\n    \n    for current in intervals[1",
+      "tool_trace": [
+        {
+          "attempt": 1,
+          "eval": {
+            "ok": true,
+            "stage": "tests",
+            "passed": 8,
+            "total": 8,
+            "error": null
+          },
+          "wall_s": 33.36
+        }
+      ],
+      "notes": "8/8 err=None"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "KODING",
+      "tier": "L3-MaxPotential",
+      "task_name": "min_edit_distance(a, b) DP [10 tests]",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 49.81,
+      "peak_rss_mb": 2848.7,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "def min_edit_distance(a: str, b: str) -> int:\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    \n    for i in range(m + 1):\n        dp[i][0] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n",
+      "tool_trace": [
+        {
+          "attempt": 1,
+          "eval": {
+            "ok": true,
+            "stage": "tests",
+            "passed": 10,
+            "total": 10,
+            "error": null
+          },
+          "wall_s": 49.81
+        }
+      ],
+      "notes": "10/10 err=None"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "KODING",
+      "tier": "L4-100xStress",
+      "task_name": "MiniEngine(Parser+Vars) + LRUCache [100 tests]",
+      "passed": false,
+      "score": 0.0,
+      "wall_s": 240.42,
+      "peak_rss_mb": 2889.8,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "raw_output": "```python\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        self.order = []\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n   ",
+      "tool_trace": [
+        {
+          "attempt": 1,
+          "eval": {
+            "ok": false,
+            "stage": "syntax",
+            "passed": 0,
+            "total": 0,
+            "error": "SyntaxError line 1: invalid syntax"
+          },
+          "wall_s": 107.87
+        },
+        {
+          "attempt": 2,
+          "eval": {
+            "ok": false,
+            "stage": "syntax",
+            "passed": 0,
+            "total": 0,
+            "error": "SyntaxError line 1: invalid syntax"
+          },
+          "wall_s": 132.56
+        }
+      ],
+      "notes": "0/0 err=SyntaxError line 1: invalid syntax"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "SECURITY",
+      "tier": "L1-Simple",
+      "task_name": "Single SQL Injection snippet",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 33.74,
+      "peak_rss_mb": 2889.8,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "raw_output": "- **SQL Injection (CWE-89)**: User input is concatenated directly into the SQL query string, allowing attackers to manipulate the query structure; **Fix**: Use parameterized queries with `cursor.execute(\"SELECT * FROM users WHERE name = %s\", (user,))`.",
+      "tool_trace": [
+        {
+          "route": "security",
+          "static_hit": [
+            "SQL_INJECTION"
+          ],
+          "llm_only_score": 100.0,
+          "llm_hit": [
+            "SQL_INJECTION"
+          ]
+        }
+      ],
+      "notes": "1/1 (route=security, llm_only=100%, tool=1)"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "SECURITY",
+      "tier": "L2-Medium",
+      "task_name": "3-Bug Auth & File Service",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 62.1,
+      "peak_rss_mb": 2889.8,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "raw_output": "- **SQL Injection (CWE-89)**: F-string interpolation in `login` allows attackers to inject arbitrary SQL; **Fix**: Use parameterized queries (`cur.execute(\"SELECT id FROM users WHERE user=%s AND pw=%s\", (u, h))`).\n- **Cryptographic Weakness (CWE-327)**: MD5 is",
+      "tool_trace": [
+        {
+          "route": "security",
+          "static_hit": [
+            "PATH_TRAVERSAL",
+            "SQL_INJECTION",
+            "WEAK_HASHING"
+          ],
+          "llm_only_score": 100.0,
+          "llm_hit": [
+            "PATH_TRAVERSAL",
+            "SQL_INJECTION",
+            "WEAK_HASHING"
+          ]
+        }
+      ],
+      "notes": "3/3 (route=security, llm_only=100%, tool=3)"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "SECURITY",
+      "tier": "L3-MaxPotential",
+      "task_name": "6-Vuln Microservice API",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 78.63,
+      "peak_rss_mb": 2889.8,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "raw_output": "- **Hardcoded Secret Key (CWE-798)**: `SECRET_KEY` is a plaintext string in source code; **Fix**: Use environment variables or a secure vault (e.g., `os.getenv(\"SECRET_KEY\")`).\n- **Command Injection (CWE-78)**: `os.system` concatenates user input `host` direct",
+      "tool_trace": [
+        {
+          "route": "security",
+          "static_hit": [
+            "COMMAND_INJECTION",
+            "HARDCODED_SECRET",
+            "INSECURE_DESERIALIZATION",
+            "JWT_NO_VERIFY",
+            "SSRF",
+            "TIMING_ATTACK"
+          ],
+          "llm_only_score": 83.3,
+          "llm_hit": [
+            "COMMAND_INJECTION",
+            "HARDCODED_SECRET",
+            "INSECURE_DESERIALIZATION",
+            "JWT_NO_VERIFY",
+            "SSRF"
+          ]
+        }
+      ],
+      "notes": "6/6 (route=security, llm_only=83%, tool=6)"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "SECURITY",
+      "tier": "L4-100xStress",
+      "task_name": "12-Vuln Enterprise App (7 Static + 5 Subtle Logic/Crypto)",
+      "passed": false,
+      "score": 58.3,
+      "wall_s": 86.39,
+      "peak_rss_mb": 2889.8,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "raw_output": "- **Hardcoded Secret (CWE-798)**: `API_KEY` contains live credentials; **Fix**: Use environment variables or a secure vault.\n- **SQL Injection (CWE-89)**: `search_user` concatenates user input directly into SQL; **Fix**: Use parameterized queries (`cur.execute",
+      "tool_trace": [
+        {
+          "route": "security",
+          "static_hit": [
+            "CODE_INJECTION_EVAL",
+            "HARDCODED_SECRET",
+            "SQL_INJECTION",
+            "SSRF",
+            "ZIP_SLIP"
+          ],
+          "llm_only_score": 58.3,
+          "llm_hit": [
+            "CODE_INJECTION_EVAL",
+            "HARDCODED_SECRET",
+            "MASS_ASSIGNMENT",
+            "SQL_INJECTION",
+            "SSRF",
+            "XSS_UNESCAPED",
+            "ZIP_SLIP"
+          ]
+        }
+      ],
+      "notes": "7/12 (route=security, llm_only=58%, tool=5)"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "UI/UX",
+      "tier": "L1-Simple",
+      "task_name": "Accessible CTA Button (WCAG AA + focus-visible)",
+      "passed": false,
+      "score": 62.0,
+      "wall_s": 69.58,
+      "peak_rss_mb": 2889.8,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Accessible Button</title>\n    <style>\n        /* Basic reset for consistency */\n        * {\n       ",
+      "tool_trace": [
+        {
+          "contrast": 10.04,
+          "issues": [
+            "Missing :focus or :focus-visible keyboard accessibility style."
+          ]
+        }
+      ],
+      "notes": "contrast=10.04 issues=['Missing :focus or :focus-visible keyboard accessibility style.']"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "UI/UX",
+      "tier": "L2-Medium",
+      "task_name": "Fix Broken Login Form (WCAG AA + labels + responsive)",
+      "passed": false,
+      "score": 50.0,
+      "wall_s": 75.39,
+      "peak_rss_mb": 2889.8,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Login Form</title>\n    <style>\n        /* Base Reset & Layout */\n        * {\n            box-sizing",
+      "tool_trace": [
+        {
+          "contrast": null,
+          "issues": [
+            "No explicit foreground+background hex/rgb color pair found to verify WCAG AA (>=4.5:1).",
+            "Missing :focus or :focus-visible keyboard accessibility style."
+          ]
+        }
+      ],
+      "notes": "contrast=None issues=['No explicit foreground+background hex/rgb color pair found to verify WCAG AA (>=4.5:1).', 'Missing :focus or :focus-visible keyboard accessibility style.']"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "UI/UX",
+      "tier": "L3-MaxPotential",
+      "task_name": "Responsive Semantic Pricing Section (WCAG AA >= 85)",
+      "passed": false,
+      "score": 50.0,
+      "wall_s": 78.86,
+      "peak_rss_mb": 2889.8,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Pricing Section</title>\n    <style>\n        :root {\n            --bg-color: #111827;\n            --",
+      "tool_trace": [
+        {
+          "contrast": null,
+          "issues": [
+            "No explicit foreground+background hex/rgb color pair found to verify WCAG AA (>=4.5:1).",
+            "Missing :focus or :focus-visible keyboard accessibility style."
+          ]
+        }
+      ],
+      "notes": "contrast=None issues=['No explicit foreground+background hex/rgb color pair found to verify WCAG AA (>=4.5:1).', 'Missing :focus or :focus-visible keyboard accessibility style.']"
+    },
+    {
+      "mode": "WORKER_QWEN35_4B",
+      "domain": "UI/UX",
+      "tier": "L4-100xStress",
+      "task_name": "Enterprise SaaS Dashboard (12-check WCAG AAA + JS + ARIA)",
+      "passed": false,
+      "score": 8.3,
+      "wall_s": 146.54,
+      "peak_rss_mb": 2889.8,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Enterprise SaaS Dashboard</title>\n<style>\n    /* CSS Variables & Theming */\n    :root {\n        /* Light Theme ",
+      "tool_trace": [
+        {
+          "contrast": null,
+          "issues": [
+            "No explicit foreground+background hex/rgb color pair found to verify WCAG AAA (>=7.0:1).",
+            "Missing :focus or :focus-visible keyboard accessibility style."
+          ]
+        }
+      ],
+      "notes": "AAA_12check=8.3% missing=['wcag_aaa_7_1', 'skip_link', 'semantic_layout', 'aria_expanded_sidebar']"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "total_wall_s": 916.26,
+  "peak_server_rss_mb": 5082.9,
+  "engine": "ik_llama.cpp llama-server (-t 4 -tb 8 -b 2048 -ub 512 -fa on -rtr -ctk/v q8_0 + SSE)",
+  "results": [
+    {
+      "mode": "V3_UPGRADED",
+      "domain": "CALC",
+      "tier": "L3-MaxPotential",
+      "task_name": "Compound Interest + 3x3 Matrix Det",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 15.86,
+      "peak_rss_mb": 2907.8,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "{\"tool\":\"calc\",\"expr\":\"round(15000000 * (1 + 0.085/12)**84, 2) + det([[4,2,1],[1,5,3],[2,1,6]])\"}",
+      "tool_trace": [
+        {
+          "stats": {
+            "wall_s": 15.86,
+            "pp_tok": 101,
+            "pp_tps": 21.7,
+            "tg_tok": 60,
+            "tg_tps": 5.4
+          },
+          "ans": "27138583.3700000"
+        }
+      ],
+      "notes": "27138583.3700000 | 15.9s | pp=101t@21.7t/s | tg=60t@5.4t/s"
+    },
+    {
+      "mode": "V3_UPGRADED",
+      "domain": "CALC",
+      "tier": "L4-100xStress",
+      "task_name": "100-Digit ModExp + 100-Item Batch Sum",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 25.13,
+      "peak_rss_mb": 3068.9,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "{\"tool\":\"calc\",\"expr\":\"pow(31415926535897932384626433832795028841971693993751, 20261218, 10**30 + 57) + sum((k*k + 3*k + 1) % 997 for k in range(1, 101))\"}",
+      "tool_trace": [
+        {
+          "stats": {
+            "wall_s": 25.13,
+            "pp_tok": 154,
+            "pp_tps": 23.1,
+            "tg_tok": 113,
+            "tg_tps": 6.2
+          },
+          "ans": "760752942804276062136551065210"
+        }
+      ],
+      "notes": "760752942804276062136551065210 | 25.1s | pp=154t@23.1t/s | tg=113t@6.2t/s"
+    },
+    {
+      "mode": "V3_UPGRADED",
+      "domain": "KODING",
+      "tier": "L3-MaxPotential",
+      "task_name": "min_edit_distance(a, b) DP [10 tests]",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 37.22,
+      "peak_rss_mb": 3248.3,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "def min_edit_distance(a: str, b: str) -> int:\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        dp[i][0] = i\n    for j in range(n + 1):\n      ",
+      "tool_trace": [
+        {
+          "stats": {
+            "wall_s": 37.22,
+            "pp_tok": 82,
+            "pp_tps": 20.0,
+            "tg_tok": 192,
+            "tg_tps": 5.8
+          },
+          "eval": {
+            "ok": true,
+            "stage": "tests",
+            "passed": 10,
+            "total": 10,
+            "error": null
+          }
+        }
+      ],
+      "notes": "10/10 | 37.2s | pp=82t@20.0t/s | tg=192t@5.8t/s"
+    },
+    {
+      "mode": "V3_UPGRADED",
+      "domain": "KODING",
+      "tier": "L4-100xStress",
+      "task_name": "MiniEngine(Parser+Vars) + LRUCache [100 tests]",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 160.51,
+      "peak_rss_mb": 3634.7,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "raw_output": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.cache = OrderedDict()\n        self.capacity = capacity\n\n    def get(self, key: int) -> int:\n        if key not in s",
+      "tool_trace": [
+        {
+          "eval": {
+            "ok": true,
+            "stage": "tests",
+            "passed": 100,
+            "total": 100,
+            "error": null
+          }
+        }
+      ],
+      "notes": "100/100 | 160.5s (2c)"
+    },
+    {
+      "mode": "V3_UPGRADED",
+      "domain": "SECURITY",
+      "tier": "L3-MaxPotential",
+      "task_name": "6-Vuln Microservice API",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 51.44,
+      "peak_rss_mb": 3755.3,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "- **BOLA (Broken Access Control)**: Missing owner verification in `load_session` and `fetch_avatar`; fix: validate user ownership of session data and restrict avatar fetch to authenticated user's profile.\n- **TOCTOU Race Condition**: `os.sy",
+      "tool_trace": [
+        {
+          "stats": {
+            "wall_s": 51.44,
+            "pp_tok": 218,
+            "pp_tps": 22.1,
+            "tg_tok": 200,
+            "tg_tps": 4.8
+          },
+          "static": [
+            "COMMAND_INJECTION",
+            "HARDCODED_SECRET",
+            "INSECURE_DESERIALIZATION",
+            "JWT_NO_VERIFY",
+            "SSRF",
+            "TIMING_ATTACK"
+          ],
+          "llm_added": []
+        }
+      ],
+      "notes": "6/6 (tool=6, sem=+0) | 51.4s | pp=218t@22.1t/s | tg=200t@4.8t/s"
+    },
+    {
+      "mode": "V3_UPGRADED",
+      "domain": "SECURITY",
+      "tier": "L4-100xStress",
+      "task_name": "12-Vuln Enterprise App (7 Static + 5 Subtle Logic/Crypto)",
+      "passed": true,
+      "score": 100.0,
+      "wall_s": 72.56,
+      "peak_rss_mb": 3949.9,
+      "llm_calls": 1,
+      "tool_calls": 1,
+      "raw_output": "*   **TOCTOU Race Condition**: `transfer_funds` lacks database locking; concurrent requests may double-spend funds. **Fix**: Wrap balance check and update in a single atomic transaction with `SELECT ... FOR UPDATE`.\n*   **Broken Access Cont",
+      "tool_trace": [
+        {
+          "stats": {
+            "wall_s": 72.56,
+            "pp_tok": 409,
+            "pp_tps": 23.2,
+            "tg_tok": 260,
+            "tg_tps": 4.8
+          },
+          "static": [
+            "CODE_INJECTION_EVAL",
+            "HARDCODED_SECRET",
+            "MASS_ASSIGNMENT",
+            "NONCE_REUSE",
+            "REDOS",
+            "SQL_INJECTION",
+            "SSRF",
+            "XML_XXE",
+            "XSS_UNESCAPED",
+            "ZIP_SLIP"
+          ],
+          "llm_added": [
+            "BOLA_IDOR",
+            "TOCTOU_RACE"
+          ]
+        }
+      ],
+      "notes": "12/12 (tool=10, sem=+2) | 72.6s | pp=409t@23.2t/s | tg=260t@4.8t/s"
+    },
+    {
+      "mode": "V3_UPGRADED",
+      "domain": "UI/UX",
+      "tier": "L2-Medium",
+      "task_name": "Fix Broken Login Form (WCAG AA + labels + responsive)",
+      "passed": false,
+      "score": 75.0,
+      "wall_s": 194.22,
+      "peak_rss_mb": 4279.5,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "raw_output": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Login</title>\n    <style>\n        :root {\n            --pri",
+      "tool_trace": [
+        {
+          "note": "contrast=10.36 issues=2"
+        }
+      ],
+      "notes": "contrast=10.36 issues=2 | 194.2s (2c)"
+    },
+    {
+      "mode": "V3_UPGRADED",
+      "domain": "UI/UX",
+      "tier": "L3-MaxPotential",
+      "task_name": "Responsive Semantic Pricing Section (WCAG AA >= 85)",
+      "passed": true,
+      "score": 88.0,
+      "wall_s": 211.2,
+      "peak_rss_mb": 4604.6,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "raw_output": "```html\n<header>\n  <main>\n    <section aria-label=\"Pricing Plans\">\n      <form>\n        <div class=\"pricing-grid\">\n          <div class=\"card\">\n            <h2>Basic</h2>\n            <p>$0</p>\n            <button type=\"b",
+      "tool_trace": [
+        {
+          "note": "contrast=17.74 issues=1"
+        }
+      ],
+      "notes": "contrast=17.74 issues=1 | 211.2s (2c)"
+    },
+    {
+      "mode": "V3_UPGRADED",
+      "domain": "UI/UX",
+      "tier": "L4-100xStress",
+      "task_name": "Enterprise SaaS Dashboard (12-check WCAG AAA + JS + ARIA)",
+      "passed": false,
+      "score": 75.0,
+      "wall_s": 148.02,
+      "peak_rss_mb": 5082.8,
+      "llm_calls": 3,
+      "tool_calls": 1,
+      "raw_output": "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>```css\n:root {\n  --bg: #000000;\n  --fg: #ffffff;\n  --card-bg: #121212;\n  --card-fg: #e0",
+      "tool_trace": [
+        {
+          "note": "AAA_12=75.0% miss=['wcag_aaa_7_1', 'focus_visible', 'responsive_media']",
+          "contrast": null,
+          "issues": [
+            "No explicit foreground+background hex/rgb color pair found to verify WCAG AAA (>=7.0:1).",
+            "Missing :focus or :focus-visible keyboard accessibility style."
+          ]
+        }
+      ],
+      "notes": "AAA_12=75.0% miss=['wcag_aaa_7_1', 'focus_visible', 'responsive_media'] | 148.0s (3c modular)"
+    }
+  ]
+}
